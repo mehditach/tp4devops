@@ -1,4 +1,4 @@
-// TP5 partie 2 : pipeline à 4 étapes, lu par Jenkins depuis le dépôt
+// TP5 partie 2 : pipeline à 5 étapes, lu par Jenkins depuis le dépôt
 pipeline {
     agent any
     environment {
@@ -35,6 +35,13 @@ pipeline {
                         dockerImage.push()
                     }
                 }
+            }
+        }
+        // 5. Déployer l'image dans un nouveau conteneur (sh : Jenkins tourne sous Linux)
+        stage('Deploy image') {
+            steps {
+                sh 'docker rm -f tp4pipeline || true'
+                sh "docker run -d --name tp4pipeline -p 127.0.0.1:8091:80 $registry:$BUILD_NUMBER"
             }
         }
     }
